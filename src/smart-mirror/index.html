@@ -182,6 +182,24 @@
     }
     .screen.is-active { opacity: 1; pointer-events: auto; }
 
+    /* dimension callouts — 30cm(300mm) 정사각 */
+    .board-measure { position: relative; padding: 44px 68px 0 0; }
+    .measure { position: absolute; color: rgba(255,255,255,0.72); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; }
+    .measure .m-label { white-space: nowrap; }
+    /* top horizontal */
+    .measure-x { top: 0; left: 0; right: 68px; height: 30px; display: flex; align-items: center; gap: 12px; }
+    .measure-x .m-line { flex: 1; height: 1px; background: rgba(255,255,255,0.4); position: relative; }
+    .measure-x .m-line::before, .measure-x .m-line::after { content: ""; position: absolute; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+    .measure-x .m-line:first-child::before { left: -1px; border-right: 6px solid rgba(255,255,255,0.5); }
+    .measure-x .m-line:last-child::after { right: -1px; border-left: 6px solid rgba(255,255,255,0.5); }
+    /* right vertical */
+    .measure-y { top: 44px; right: 0; bottom: 0; width: 68px; display: flex; align-items: center; }
+    .measure-y .v-line { width: 1px; align-self: stretch; margin-left: 16px; background: rgba(255,255,255,0.4); position: relative; }
+    .measure-y .v-line::before, .measure-y .v-line::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; }
+    .measure-y .v-line::before { top: -1px; border-bottom: 6px solid rgba(255,255,255,0.5); }
+    .measure-y .v-line::after { bottom: -1px; border-top: 6px solid rgba(255,255,255,0.5); }
+    .measure-y .m-label { margin-left: 10px; }
+
     /* viewer chrome */
     .stage-caption {
       display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -312,6 +330,12 @@
       .why-grid { grid-template-columns: 1fr; gap: 40px; }
       .why-arrow { top: auto; bottom: -32px; right: 50%; transform: translateX(50%) rotate(90deg); }
       .flow { padding: 72px 0 84px; }
+      .board-measure { padding: 34px 46px 0 0; }
+      .measure { font-size: 11px; }
+      .measure-x { right: 46px; }
+      .measure-y { width: 46px; top: 34px; }
+      .measure-y .v-line { margin-left: 8px; }
+      .measure-y .m-label { margin-left: 6px; }
       .spec { padding: 72px 0; }
       .spec-grid { grid-template-columns: 1fr; gap: 40px; }
       .principles { grid-template-columns: 1fr 1fr; }
@@ -391,7 +415,10 @@
       </div>
 
       <div class="stage">
-        <div class="stage-wrap" id="stageWrap">
+        <div class="board-measure">
+          <div class="measure measure-x"><span class="m-line"></span><span class="m-label">300mm</span><span class="m-line"></span></div>
+          <div class="measure measure-y"><span class="v-line"></span><span class="m-label">300mm</span></div>
+          <div class="stage-wrap" id="stageWrap">
           <div class="stage-scale" id="stageScale">
 
             <!-- ====== 00 Main / 대기 · 거울 모드 ====== -->
@@ -628,7 +655,8 @@
             </article>
 
           </div><!-- /stage-scale -->
-        </div><!-- /stage-wrap -->
+          </div><!-- /stage-wrap -->
+        </div><!-- /board-measure -->
 
         <div class="stage-caption">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
