@@ -113,9 +113,22 @@ for (const code of Object.keys(LOCALES)) {
 
 // Static assets + legal pages (single bilingual pages, served at root)
 fs.cpSync(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), { recursive: true });
-for (const f of ['terms.html', 'privacy.html', 'robots.txt']) {
+for (const f of ['terms.html', 'privacy.html', 'robots.txt', '_headers']) {
   fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f));
 }
+
+// Private, unlisted VC preview (Goo Smart Mirror concept).
+// Intentionally: not linked from nav/footer, excluded from sitemap, noindex in
+// the page <head>, X-Robots-Tag via _headers, and robots.txt disallows /_preview/.
+// Served at an unguessable slug so the directory-level disallow never reveals it.
+const PREVIEW_SLUG = 'goo-smart-mirror-e62649f615';
+const previewOut = path.join(DIST, '_preview', PREVIEW_SLUG);
+fs.mkdirSync(previewOut, { recursive: true });
+fs.copyFileSync(
+  path.join(ROOT, 'src', 'smart-mirror', 'index.html'),
+  path.join(previewOut, 'index.html'),
+);
+console.log('built /_preview/' + PREVIEW_SLUG + '/ (private, noindex)');
 
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap());
 

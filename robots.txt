@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Private, unlisted preview pages (noindex). Directory-level block so the
+# exact (unguessable) slug is never exposed here.
+Disallow: /_preview/
+
 Sitemap: https://www.chicplay.net/sitemap.xml

@@ -1,0 +1,6 @@
+# Cloudflare Pages response headers.
+# Private preview pages: keep out of search engines at the HTTP layer too
+# (belt-and-suspenders alongside the <meta robots> tag and robots.txt).
+/_preview/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Referrer-Policy: no-referrer
