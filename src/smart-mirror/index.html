@@ -18,14 +18,14 @@
   <meta property="og:url" content="https://www.chicplay.net/_preview/goo-smart-mirror-e62649f615/" />
   <meta property="og:title" content="Goo Smart Mirror — 컨셉 프로토타입" />
   <meta property="og:description" content="착장 데이터를 모으는 두 번째 접점. 거울이 매일 아침 오늘의 옷을 제안합니다. VC 전용 비공개 미리보기." />
-  <meta property="og:image" content="https://www.chicplay.net/assets/mirror/device.jpg" />
-  <meta property="og:image:width" content="1400" />
-  <meta property="og:image:height" content="1400" />
-  <meta property="og:image:alt" content="현관 벽에 걸린 Goo 스마트 미러 컨셉 렌더" />
+  <meta property="og:image" content="https://www.chicplay.net/assets/mirror/hero_room.jpg" />
+  <meta property="og:image:width" content="2000" />
+  <meta property="og:image:height" content="1070" />
+  <meta property="og:image:alt" content="집 안 벽에 걸린 Goo 스마트 미러를 터치하는 사용자" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Goo Smart Mirror — 컨셉 프로토타입" />
   <meta name="twitter:description" content="착장 데이터를 모으는 두 번째 접점. 거울이 매일 아침 오늘의 옷을 제안합니다." />
-  <meta name="twitter:image" content="https://www.chicplay.net/assets/mirror/device.jpg" />
+  <meta name="twitter:image" content="https://www.chicplay.net/assets/mirror/hero_room.jpg" />
 
   <link rel="icon" type="image/png" href="/assets/goo_icon.png" />
 
@@ -101,43 +101,42 @@
     }
     .tag-concept .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
 
-    /* ---- Hero ---- */
-    .hero { background: var(--amber); color: #fff; padding: 72px 0 96px; overflow: hidden; }
-    .hero::before {
-      content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.14) 1px, transparent 0);
-      background-size: 30px 30px;
-      mask-image: radial-gradient(ellipse at 30% 40%, black 20%, transparent 72%);
-      pointer-events: none;
+    /* ---- Hero (full-bleed room photo + copy on the empty wall) ---- */
+    .hero { position: relative; min-height: clamp(560px, 72vh, 780px); overflow: hidden; background: #ECEAE6; display: flex; }
+    .hero-media { position: absolute; inset: 0; }
+    .hero-media picture { display: contents; }
+    .hero-bg { width: 100%; height: 100%; object-fit: cover; object-position: 32% center; }
+    /* light scrim over the right wall so dark copy stays readable */
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(to left, rgba(238,236,231,0.94) 0%, rgba(238,236,231,0.74) 24%, rgba(238,236,231,0.22) 44%, transparent 60%);
     }
-    .hero-inner {
-      position: relative; display: grid; grid-template-columns: 1.05fr 0.95fr;
-      gap: 56px; align-items: center;
+    .hero-render-note {
+      position: absolute; left: 20px; bottom: 16px; z-index: 3;
+      font-size: 11px; letter-spacing: 0.02em; color: #4A4A4A;
+      background: rgba(255,255,255,0.74); backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px); padding: 5px 11px; border-radius: 999px;
     }
-    .hero .tag-concept { background: rgba(26,26,26,0.92); margin-bottom: 26px; }
+    .hero-copy {
+      position: relative; z-index: 2; width: 100%;
+      max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter);
+      display: flex; align-items: center; justify-content: flex-end;
+    }
+    .hero-copy-inner { width: min(46%, 500px); }
+    .hero .tag-concept { background: var(--amber); color: #fff; margin-bottom: 24px; }
+    .hero .tag-concept .dot { background: #fff; }
     .hero h1 {
-      font-size: clamp(34px, 5.4vw, 60px); font-weight: 700;
-      letter-spacing: -0.04em; line-height: 1.08; margin-bottom: 22px;
+      font-size: clamp(32px, 4.6vw, 56px); font-weight: 700;
+      letter-spacing: -0.04em; line-height: 1.1; color: var(--ink); margin-bottom: 20px;
     }
-    .hero h1 em { color: var(--ink); font-family: var(--font-serif); font-style: italic; font-weight: 500; }
-    .hero p.sub { font-size: clamp(16px, 1.5vw, 19px); color: rgba(255,255,255,0.9); max-width: 480px; margin-bottom: 30px; }
+    .hero h1 em { color: var(--amber-dark); font-family: var(--font-serif); font-style: italic; font-weight: 500; }
+    .hero p.sub { font-size: clamp(15px, 1.4vw, 18px); color: var(--ink-soft); max-width: 460px; margin-bottom: 28px; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
     .chip {
       display: inline-flex; align-items: center; gap: 7px;
       padding: 8px 14px; border-radius: 999px;
-      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-      font-size: 13px; font-weight: 500;
-    }
-    .hero-visual { position: relative; display: flex; justify-content: center; }
-    .hero-visual img {
-      width: 100%; max-width: 440px; border-radius: 22px;
-      box-shadow: 0 30px 70px -20px rgba(26,26,26,0.5);
-    }
-    .hero-visual figcaption {
-      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
-      white-space: nowrap; font-size: 11px; letter-spacing: 0.04em;
-      color: #fff; background: rgba(26,26,26,0.68); backdrop-filter: blur(6px);
-      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.66); border: 1px solid rgba(26,26,26,0.18);
+      color: var(--ink); font-size: 13px; font-weight: 500;
     }
 
     /* ---- Why mirror ---- */
@@ -330,9 +329,16 @@
     /* ---- Responsive ---- */
     @media (max-width: 860px) {
       :root { --gutter: 22px; }
-      .hero { padding: 56px 0 72px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-      .hero-visual { order: -1; max-width: 320px; margin: 0 auto; }
+      /* Hero: stack image (person+mirror visible) on top, copy below */
+      .hero { min-height: 0; flex-direction: column; background: var(--paper); }
+      .hero-media { position: relative; inset: auto; width: 100%; }
+      .hero-bg { aspect-ratio: 6 / 5; object-position: 30% center; }
+      .hero::after { display: none; }
+      .hero-render-note { left: 14px; bottom: 12px; }
+      .hero-copy { position: static; width: 100%; max-width: none; padding: 32px var(--gutter) 40px; justify-content: flex-start; }
+      .hero-copy-inner { width: 100%; }
+      .hero .tag-concept { margin-bottom: 18px; }
+      .hero p.sub { max-width: none; }
       .why { padding: 72px 0; }
       .why-grid { grid-template-columns: 1fr; gap: 40px; }
       .why-arrow { top: auto; bottom: -32px; right: 50%; transform: translateX(50%) rotate(90deg); }
@@ -372,8 +378,15 @@
 
   <!-- 1. HERO -->
   <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-content">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width: 860px)" srcset="/assets/mirror/hero_room_mobile.jpg" />
+        <img class="hero-bg" src="/assets/mirror/hero_room.jpg" alt="집 안에서 벽에 걸린 Goo 스마트 미러를 터치하는 사용자 — 거울 화면에 오늘의 코디가 떠 있다" />
+      </picture>
+      <figcaption class="hero-render-note">컨셉 렌더 · 실제 제품과 다를 수 있습니다</figcaption>
+    </div>
+    <div class="hero-copy">
+      <div class="hero-copy-inner">
         <span class="tag-concept"><span class="dot"></span>컨셉 프로토타입 · 비공개</span>
         <h1>거울이 매일 아침,<br /><em>오늘의 옷</em>을 제안합니다.</h1>
         <p class="sub">Goo Smart Mirror — 내 옷장을 아는 거울입니다. 모바일에서 쌓은 데이터로 오늘의 코디를 제안하고, 거울 앞에서 입은 옷이 다시 데이터로 쌓입니다.</p>
@@ -383,10 +396,6 @@
           <span class="chip">B2C 홈 미러</span>
         </div>
       </div>
-      <figure class="hero-visual">
-        <img src="/assets/mirror/device.jpg" alt="현관 벽에 걸린 Goo 스마트 미러 컨셉 렌더 — 시간·날씨·오늘의 추천이 가장자리에 표시된다" />
-        <figcaption>컨셉 렌더 · 실제 제품과 다를 수 있습니다</figcaption>
-      </figure>
     </div>
   </section>
 
