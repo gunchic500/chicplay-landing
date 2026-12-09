@@ -17,14 +17,14 @@
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:url" content="https://www.chicplay.net/_preview/goo-smart-mirror-e62649f615/" />
   <meta property="og:title" content="Goo Smart Mirror — 컨셉 프로토타입" />
-  <meta property="og:description" content="모바일 다음의 Goo. 거울이 매일 아침 오늘의 옷을 제안합니다. VC 전용 비공개 미리보기." />
+  <meta property="og:description" content="착장 데이터를 모으는 두 번째 접점. 거울이 매일 아침 오늘의 옷을 제안합니다. VC 전용 비공개 미리보기." />
   <meta property="og:image" content="https://www.chicplay.net/assets/mirror/device.jpg" />
   <meta property="og:image:width" content="1400" />
   <meta property="og:image:height" content="1400" />
   <meta property="og:image:alt" content="현관 벽에 걸린 Goo 스마트 미러 컨셉 렌더" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Goo Smart Mirror — 컨셉 프로토타입" />
-  <meta name="twitter:description" content="모바일 다음의 Goo. 거울이 매일 아침 오늘의 옷을 제안합니다." />
+  <meta name="twitter:description" content="착장 데이터를 모으는 두 번째 접점. 거울이 매일 아침 오늘의 옷을 제안합니다." />
   <meta name="twitter:image" content="https://www.chicplay.net/assets/mirror/device.jpg" />
 
   <link rel="icon" type="image/png" href="/assets/goo_icon.png" />
@@ -60,6 +60,9 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
+      /* 한글은 어절(띄어쓰기) 단위로만 줄바꿈 — 조사·단어 중간 끊김 방지 */
+      word-break: keep-all;
+      overflow-wrap: break-word;
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
@@ -155,6 +158,10 @@
     .why-step.is-final h3 { color: #fff; }
     .why-step.is-final p { color: rgba(255,255,255,0.78); }
     .why-step.is-final .n { color: var(--amber); }
+    .why-metric { display: flex; align-items: baseline; gap: 8px; margin-top: 20px; font-size: 14px; color: var(--ink-soft); }
+    .why-metric b { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); line-height: 1; }
+    .why-step.is-final .why-metric { color: rgba(255,255,255,0.72); }
+    .why-step.is-final .why-metric b { color: var(--amber); }
     .why-arrow {
       position: absolute; top: 50%; right: -30px; transform: translateY(-50%);
       z-index: 2; color: var(--amber); font-size: 26px; line-height: 1;
@@ -367,9 +374,9 @@
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-content">
-        <span class="tag-concept"><span class="dot"></span>컨셉 프로토타입 · CONCEPT</span>
+        <span class="tag-concept"><span class="dot"></span>컨셉 프로토타입 · 비공개</span>
         <h1>거울이 매일 아침,<br /><em>오늘의 옷</em>을 제안합니다.</h1>
-        <p class="sub">Goo Smart Mirror — 내 옷장을 아는 거울. 모바일에서 쌓인 착장 데이터가, 매일 서는 거울 위에서 하나의 코디로 완성됩니다.</p>
+        <p class="sub">Goo Smart Mirror — 내 옷장을 아는 거울입니다. 모바일에서 쌓은 데이터로 오늘의 코디를 제안하고, 거울 앞에서 입은 옷이 다시 데이터로 쌓입니다.</p>
         <div class="hero-meta">
           <span class="chip">30cm 정사각 디바이스</span>
           <span class="chip">음성 · 터치 입력</span>
@@ -387,19 +394,21 @@
   <section class="why">
     <div class="wrap">
       <span class="eyebrow">왜 미러인가</span>
-      <h2 class="sec-title">모바일은 시작입니다.<br /><span class="serif-i">거울</span>이 최종 채널입니다.</h2>
-      <p class="sec-lead">사람들은 옷을 고르는 마지막 순간, 거울 앞에 섭니다. Goo는 모바일에서 옷장과 취향을 먼저 학습하고, 그 데이터를 매일 서는 거울 위에서 자연스럽게 꺼내 놓습니다.</p>
+      <h2 class="sec-title">거울은 새 채널이 아니라,<br /><span class="serif-i">데이터가 모이는</span> 두 번째 접점입니다.</h2>
+      <p class="sec-lead">모바일이 ‘찍어서 기록’이라면, 거울은 ‘입으면서 기록’입니다. 옷을 고르는 매일의 거울 앞에서 착장이 저절로 쌓이면, 데이터 수집 속도가 달라집니다. 이 가속이 Goo가 규모를 키우는 분기점입니다.</p>
       <div class="why-grid">
         <div class="why-step">
-          <span class="n">01 · 지금</span>
-          <h3>모바일 Goo</h3>
-          <p>앱에서 옷장을 등록하고, 추천을 받고, 착장을 기록합니다. 사용할수록 취향·조합·보유 아이템 데이터가 쌓입니다.</p>
+          <span class="n">지금 · 모바일</span>
+          <h3>찍어서 기록</h3>
+          <p>앱에서 옷장을 등록하고 추천을 받습니다. 착장 기록은 사용자가 직접 남겨야 해, 수집량이 더디게 쌓입니다.</p>
+          <div class="why-metric"><b>월 1.95건</b><span>1인당 기록 · 초기 사용자 실측</span></div>
           <div class="why-arrow">→</div>
         </div>
         <div class="why-step is-final">
-          <span class="n">02 · 다음</span>
-          <h3>Goo Smart Mirror</h3>
-          <p>쌓인 데이터가 거울로 이어집니다. 아침에 흘끗 보는 2초 동안, 오늘 날씨와 일정에 맞는 코디를 먼저 제안받습니다. 입력도 결정도 거울 앞에서 끝납니다.</p>
+          <span class="n">분기점 · 미러</span>
+          <h3>입으면서 기록</h3>
+          <p>매일 서는 거울 앞에서 착장이 저절로 기록됩니다. 따로 입력하지 않아도 ‘실제로 입은 옷’이 쌓여, 수집 속도가 크게 빨라집니다.</p>
+          <div class="why-metric"><b>월 18건</b><span>자동 기록 가정 · 약 9배 목표</span></div>
         </div>
       </div>
     </div>
@@ -410,8 +419,8 @@
     <div class="wrap">
       <div class="flow-head">
         <span class="eyebrow">하루의 흐름</span>
-        <h2 class="sec-title">아침, 거울 앞 2분</h2>
-        <p class="sec-lead">대기 화면부터 쇼핑까지 — 아래 화면을 직접 넘겨 보세요. 첫 화면에서는 ‘배경’ 버튼으로 거울 모드와 내 아웃핏 배경을 전환할 수 있습니다.</p>
+        <h2 class="sec-title">아침을 여는 여섯 화면</h2>
+        <p class="sec-lead">대기 화면부터 쇼핑까지, 거울 앞에서 흘끗 보는 몇 초를 담았습니다. 아래 화면을 직접 넘겨 보세요. 첫 화면에서는 ‘배경’ 버튼으로 거울 모드와 내 아웃핏 배경을 전환할 수 있습니다.</p>
       </div>
 
       <div class="stage">
@@ -687,17 +696,17 @@
       <p class="sec-lead">검은 픽셀은 빛을 내지 않아 그대로 거울로 보입니다. 그래서 정보는 가장자리에만 두고, 몸이 비치는 중앙은 늘 비워 둡니다.</p>
       <div class="spec-grid">
         <dl class="spec-list">
-          <div class="spec-row"><dt>폼팩터</dt><dd>30cm 정사각 미러<small>현관·드레스룸 벽에 거는 홈 디바이스</small></dd></div>
-          <div class="spec-row"><dt>카메라</dt><dd>상단 가운데 전면 카메라<small>착장 인식·스캔용 · 비사용 시 비활성</small></dd></div>
-          <div class="spec-row"><dt>디스플레이</dt><dd>미러 비하인드 패널<small>검정 = 거울, 발광 영역만 정보로</small></dd></div>
-          <div class="spec-row"><dt>입력</dt><dd>음성 · 터치<small>“Goo, 오늘 뭐 입지?” 또는 화면 터치</small></dd></div>
-          <div class="spec-row"><dt>결제</dt><dd>휴대폰 QR 연동<small>미러에서 긴 입력·결제는 하지 않음</small></dd></div>
+          <div class="spec-row"><dt>폼팩터</dt><dd>30cm 정사각 미러<small>현관이나 드레스룸 벽에 겁니다.</small></dd></div>
+          <div class="spec-row"><dt>카메라</dt><dd>상단 가운데 전면 카메라<small>착장을 인식·스캔하며, 쓰지 않을 때는 꺼 둡니다.</small></dd></div>
+          <div class="spec-row"><dt>디스플레이</dt><dd>미러 비하인드 패널<small>검은 화면은 거울이 되고, 빛나는 영역만 정보로 씁니다.</small></dd></div>
+          <div class="spec-row"><dt>입력</dt><dd>음성 · 터치<small>“Goo, 오늘 뭐 입지?”라고 말하거나 화면을 누릅니다.</small></dd></div>
+          <div class="spec-row"><dt>결제</dt><dd>휴대폰 QR 연동<small>긴 입력과 결제는 미러에서 하지 않습니다.</small></dd></div>
         </dl>
         <div class="principles">
           <div class="principle"><div class="pn">01</div><h4>검정 = 거울</h4><p>미러 뒤 디스플레이의 검은 픽셀은 빛을 내지 않아 그대로 거울이 됩니다. 배경은 순수 검정으로 둡니다.</p></div>
-          <div class="principle"><div class="pn">02</div><h4>중앙은 비운다</h4><p>사용자의 몸이 비치는 중앙 영역은 항상 비워, 착장을 가리지 않습니다. 정보는 가장자리에.</p></div>
-          <div class="principle"><div class="pn">03</div><h4>2초 안에, 한눈에</h4><p>아침 준비 중 흘끗 보는 기기라, 화면당 메시지는 하나로 좁힙니다.</p></div>
-          <div class="principle"><div class="pn">04</div><h4>입력은 미러, 결제는 폰</h4><p>음성·터치로 고르고, 구매는 QR로 휴대폰에 넘깁니다. 30cm 기기에 맞는 분업입니다.</p></div>
+          <div class="principle"><div class="pn">02</div><h4>중앙은 비운다</h4><p>사용자의 몸이 비치는 중앙 영역은 항상 비워 착장을 가리지 않습니다. 정보는 가장자리에만 둡니다.</p></div>
+          <div class="principle"><div class="pn">03</div><h4>흘끗 봐도 한눈에</h4><p>아침 준비 중 스쳐 보는 기기라, 한 화면에는 메시지를 하나만 담습니다.</p></div>
+          <div class="principle"><div class="pn">04</div><h4>고르기는 거울, 결제는 폰</h4><p>음성·터치로 거울 앞에서 고르고, 결제만 QR로 휴대폰에 넘깁니다. 30cm 기기에 맞는 분업입니다.</p></div>
         </div>
       </div>
     </div>
@@ -707,28 +716,28 @@
   <section class="bm">
     <div class="wrap">
       <span class="eyebrow">데이터 · 비즈니스 모델</span>
-      <h2 class="sec-title">착장 데이터가 <span class="serif-i">수익</span>으로 이어지는 구조</h2>
-      <p class="sec-lead">거울은 매일 쓰이면서 가장 사적인 패션 데이터 — 실제로 무엇을 입었는가 — 를 모읍니다. 이 데이터가 개인화를 키우고, 개인화가 구매로, 구매가 수수료로 이어집니다.</p>
+      <h2 class="sec-title">미러의 가치는 매출이 아니라,<br /><span class="serif-i">데이터 수집 속도</span>입니다.</h2>
+      <p class="sec-lead">거울은 설문이 아니라 ‘실제로 입은 옷’을 기록합니다. 이 기록이 약 9배 빠르게 쌓이면 Goo 전체의 추천 정확도가 올라가고, 추천이 정확해질수록 커머스 전환이 따라 올라갑니다. 미러 자체 매출은 그다음 이야기입니다.</p>
       <div class="bm-flow">
         <div class="bm-card">
-          <div class="step">01 · 착장 데이터</div>
-          <h3>매일의 ‘입은 옷’</h3>
-          <p>스캔·기록으로 실제 착장과 조합, 보유·미보유 아이템이 쌓입니다. 설문이 아닌 행동 데이터입니다.</p>
+          <div class="step">01 · 수집 가속</div>
+          <h3>거울이 수집을 당긴다</h3>
+          <p>따로 입력하지 않아도 ‘실제로 입은 옷’이 매일 쌓입니다. 초기 사용자 월 1.95건에서 월 18건으로, 수집 속도를 약 9배로 끌어올리는 것이 목표입니다.</p>
           <div class="bm-arrow">→</div>
         </div>
         <div class="bm-card">
-          <div class="step">02 · 개인화</div>
-          <h3>나를 아는 추천</h3>
-          <p>취향·날씨·일정에 맞춘 코디와, 내 옷장에 바로 어울리는 아이템을 골라 제안합니다.</p>
+          <div class="step">02 · 추천 · 전환</div>
+          <h3>데이터가 추천을 키운다</h3>
+          <p>더 빠르고 정확하게 쌓인 착장 데이터는 Goo 전체의 추천 정확도를 끌어올립니다. 추천이 맞을수록 커머스 전환이 따라 올라갑니다.</p>
           <div class="bm-arrow">→</div>
         </div>
         <div class="bm-card">
-          <div class="step">03 · 수익화</div>
-          <h3>판매 수수료</h3>
-          <p>‘내 옷과 바로 코디되는’ 맥락 위에서 구매가 일어나고, 제휴 판매 수수료로 연결됩니다.</p>
+          <div class="step">03 · 미러 매출</div>
+          <h3>디바이스 + 전용 구독</h3>
+          <p>미러로 직접 열리는 매출은 디바이스 판매와 미러 전용 구독입니다. 하드웨어 검증 전이라, 현재 손익계획에는 넣지 않았습니다.</p>
         </div>
       </div>
-      <p class="bm-note">위 수치·상품·수수료 구조는 방향성을 보여 주기 위한 예시이며, 확정된 단가나 성사된 제휴를 나타내지 않습니다.</p>
+      <p class="bm-note">월 1.95건은 초기 사용자 실측치이며, 월 18건·약 9배는 거울 앞 기록이 자동화된다는 가정 아래 설정한 목표치입니다. 미러 디바이스·구독 매출은 2029년 착수 예정이자 하드웨어 미검증 단계로, 현재 손익계획에는 반영하지 않았습니다. 화면 속 상품·가격 등은 예시 데이터입니다.</p>
     </div>
   </section>
 
