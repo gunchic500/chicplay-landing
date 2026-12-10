@@ -329,6 +329,8 @@
     /* ---- Responsive ---- */
     @media (max-width: 860px) {
       :root { --gutter: 22px; }
+      /* 본문 단락의 데스크톱 전용 줄바꿈은 모바일에서 해제(자연 흐름) */
+      .d-br { display: none; }
       /* Hero: stack image (person+mirror visible) on top, copy below */
       .hero { min-height: 0; flex-direction: column; background: var(--paper); }
       .hero-media { position: relative; inset: auto; width: 100%; }
@@ -389,7 +391,7 @@
       <div class="hero-copy-inner">
         <span class="tag-concept"><span class="dot"></span>컨셉 프로토타입 · 비공개</span>
         <h1>거울이 매일 아침,<br /><em>오늘의 옷</em>을 제안합니다.</h1>
-        <p class="sub">Goo Smart Mirror — 내 옷장을 아는 거울입니다. Goo에서 쌓은 데이터로 오늘의 코디를 제안하고, 거울 앞에서 입은 옷이 다시 데이터로 쌓입니다.</p>
+        <p class="sub">Goo Smart Mirror — Goo에서 쌓은 데이터로 오늘의 코디를 제안하고, 거울 앞에서 입은 옷이 다시 데이터로 쌓입니다.</p>
         <div class="hero-meta">
           <span class="chip">30cm 정사각 디바이스</span>
           <span class="chip">음성 · 터치 입력</span>
@@ -404,7 +406,7 @@
     <div class="wrap">
       <span class="eyebrow">왜 미러인가</span>
       <h2 class="sec-title">거울은 새 채널이 아니라,<br /><span class="serif-i">데이터가 모이는</span> 두 번째 접점입니다.</h2>
-      <p class="sec-lead">지금의 Goo가 ‘찍어서 기록’이라면, 거울은 ‘입으면서 기록’입니다. 옷을 고르는 매일의 거울 앞에서 착장이 저절로 쌓이면, 데이터 수집 속도가 달라집니다. 이 가속이 Goo가 규모를 키우는 분기점입니다.</p>
+      <p class="sec-lead">Goo는 촬영 후 기록을 관리하는 도구이고, 스마트 미러는 ‘입는 순간’을 실시간으로 기록합니다. <br class="d-br" />옷을 고르는 매일의 거울 앞에서 착장이 바로 쌓이면 데이터 수집 속도가 달라집니다. <br class="d-br" />이 가속이 Goo가 규모를 키우는 분기점입니다.</p>
       <div class="why-grid">
         <div class="why-step">
           <span class="n">지금 · Goo</span>
@@ -701,7 +703,7 @@
   <section class="spec">
     <div class="wrap">
       <span class="eyebrow">기기 사양 · 디자인 원칙</span>
-      <h2 class="sec-title">거울처럼 보이고,<br /><span class="serif-i">거울처럼</span> 쓰입니다.</h2>
+      <h2 class="sec-title">거울처럼 보이고, <span class="serif-i">거울처럼</span> 쓰입니다.</h2>
       <p class="sec-lead">검은 픽셀은 빛을 내지 않아 그대로 거울로 보입니다. 그래서 정보는 가장자리에만 두고, 몸이 비치는 중앙은 늘 비워 둡니다.</p>
       <div class="spec-grid">
         <dl class="spec-list">
@@ -715,7 +717,7 @@
           <div class="principle"><div class="pn">01</div><h4>검정 = 거울</h4><p>미러 뒤 디스플레이의 검은 픽셀은 빛을 내지 않아 그대로 거울이 됩니다. 배경은 순수 검정으로 둡니다.</p></div>
           <div class="principle"><div class="pn">02</div><h4>중앙은 비운다</h4><p>사용자의 몸이 비치는 중앙 영역은 항상 비워 착장을 가리지 않습니다. 정보는 가장자리에만 둡니다.</p></div>
           <div class="principle"><div class="pn">03</div><h4>흘끗 봐도 한눈에</h4><p>아침 준비 중 스쳐 보는 기기라, 한 화면에는 메시지를 하나만 담습니다.</p></div>
-          <div class="principle"><div class="pn">04</div><h4>고르기는 거울, 결제는 폰</h4><p>음성·터치로 거울 앞에서 고르고, 결제만 QR로 휴대폰에 넘깁니다. 30cm 기기에 맞는 분업입니다.</p></div>
+          <div class="principle"><div class="pn">04</div><h4>거울에서 옷을 고르고, 폰에서 결제</h4><p>음성·터치로 거울 앞에서 고르고, 결제만 QR로 휴대폰에 넘깁니다. 30cm 기기에 맞는 분업입니다.</p></div>
         </div>
       </div>
     </div>
@@ -726,7 +728,7 @@
     <div class="wrap">
       <span class="eyebrow">데이터 · 비즈니스 모델</span>
       <h2 class="sec-title">미러의 가치는 매출이 아니라,<br /><span class="serif-i">데이터 수집 속도</span>입니다.</h2>
-      <p class="sec-lead">거울은 설문이 아니라 ‘실제로 입은 옷’을 기록합니다. 이 기록이 약 9배 빠르게 쌓이면 Goo 전체의 추천 정확도가 올라가고, 추천이 정확해질수록 커머스 전환이 따라 올라갑니다. 미러 자체 매출은 그다음 이야기입니다.</p>
+      <p class="sec-lead">거울은 설문이 아니라 ‘실제로 입은 옷’을 기록합니다. 이 기록이 약 9배 빠르게 쌓이면 Goo 전체의 추천 정확도가 올라가고, <br class="d-br" />추천이 정확해질수록 커머스 전환이 따라 올라갑니다.</p>
       <div class="bm-flow">
         <div class="bm-card">
           <div class="step">01 · 수집 가속</div>
