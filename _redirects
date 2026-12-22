@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects.
+# The Goo Smart Mirror preview is retired — its content is now part of the main
+# page (#mirror section). Old links (the private VC preview slug and any
+# /smart-mirror guess) land on the integrated section instead of 404-ing.
+/smart-mirror               /#mirror  301
+/smart-mirror/*             /#mirror  301
+/_preview/goo-smart-mirror-e62649f615      /#mirror  301
+/_preview/goo-smart-mirror-e62649f615/*    /#mirror  301

@@ -36,9 +36,14 @@ const JA_EXTRA_HEAD = [
   `<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet" />`,
   `<style>`,
   `    :root {`,
-  `      --font-sans: 'Noto Sans JP', 'Pretendard', system-ui, -apple-system, sans-serif;`,
+  `      --font-sans: 'Noto Sans JP', system-ui, -apple-system, sans-serif;`,
   `      --font-serif: 'Fraunces', 'Noto Sans JP', serif;`,
   `    }`,
+  `    /* Japanese has no spaces, so keep-all would prevent wrapping entirely.`,
+  `       Use normal breaking + strict kinsoku for body; let headings break at`,
+  `       phrase (bunsetsu) boundaries where the browser supports it. */`,
+  `    body { word-break: normal; line-break: strict; }`,
+  `    h1, h2, h3, h4 { word-break: auto-phrase; }`,
   `  </style>`,
 ].join('\n  ');
 
@@ -46,7 +51,9 @@ function langSwitch(current) {
   return Object.keys(LOCALES).map((code) => {
     const active = code === current ? ' is-active' : '';
     const aria = code === current ? ' aria-current="page"' : '';
-    return `<a href="${urlFor(code)}" class="nav-lang${active}"${aria} hreflang="${code}">${LANG_LABELS[code]}</a>`;
+    // Relative path so the switcher stays on the same host (works in local preview too);
+    // absolute URLs remain in hreflang/canonical.
+    return `<a href="${new URL(urlFor(code)).pathname}" class="nav-lang${active}"${aria} hreflang="${code}">${LANG_LABELS[code]}</a>`;
   }).join('');
 }
 
@@ -102,9 +109,16 @@ fs.mkdirSync(DIST, { recursive: true });
 
 const template = fs.readFileSync(SRC, 'utf8');
 
+// Korean is the source of truth for copy. en/ja fall back to ko for any key
+// they don't define yet, so the build never fails on a missing placeholder
+// while those locales are being (re)translated. (Phase 1: ko only.)
+const koBase = JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, 'ko.json'), 'utf8'));
+
 for (const code of Object.keys(LOCALES)) {
-  const locale = JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, code + '.json'), 'utf8'));
-  const html = render(template, { ...computed(code), ...locale });
+  const locale = code === 'ko'
+    ? koBase
+    : JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, code + '.json'), 'utf8'));
+  const html = render(template, { ...koBase, ...locale, ...computed(code) });
   const outDir = path.join(DIST, LOCALES[code].dir);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html);
@@ -113,22 +127,9 @@ for (const code of Object.keys(LOCALES)) {
 
 // Static assets + legal pages (single bilingual pages, served at root)
 fs.cpSync(path.join(ROOT, 'assets'), path.join(DIST, 'assets'), { recursive: true });
-for (const f of ['terms.html', 'privacy.html', 'robots.txt', '_headers']) {
+for (const f of ['terms.html', 'privacy.html', 'robots.txt', '_headers', '_redirects']) {
   fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f));
 }
-
-// Private, unlisted VC preview (Goo Smart Mirror concept).
-// Intentionally: not linked from nav/footer, excluded from sitemap, noindex in
-// the page <head>, X-Robots-Tag via _headers, and robots.txt disallows /_preview/.
-// Served at an unguessable slug so the directory-level disallow never reveals it.
-const PREVIEW_SLUG = 'goo-smart-mirror-e62649f615';
-const previewOut = path.join(DIST, '_preview', PREVIEW_SLUG);
-fs.mkdirSync(previewOut, { recursive: true });
-fs.copyFileSync(
-  path.join(ROOT, 'src', 'smart-mirror', 'index.html'),
-  path.join(previewOut, 'index.html'),
-);
-console.log('built /_preview/' + PREVIEW_SLUG + '/ (private, noindex)');
 
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemap());
 
